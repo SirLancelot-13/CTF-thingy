@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CTF Thingy</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo" style="text-decoration: none;">CTF Thingy</a>
+        <div class="nav-links">
+            <a href="/upload" class="btn btn-primary" style="padding: 0.5rem 1rem;">Upload</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header style="margin-bottom: 3rem;">
+            <h1>My Files</h1>
+            <p style="color: var(--text-muted);">Manage and share your CTF resources.</p>
+        </header>
+
+        <% if (locals.files && files.length > 0) { %>
+            <div class="file-list">
+                <% files.forEach(file => { %>
+                    <div class="glass-card file-item">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <h3 style="color: var(--primary);"><%= file.title || file.name %></h3>
+                            <a href="/download/<%= file.id %>" title="Download">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            </a>
+                        </div>
+                        <% if (file.description) { %>
+                            <p><%= file.description %></p>
+                        <% } %>
+                        <div class="file-meta">
+                            <span><%= (file.size / 1024).toFixed(2) %> KB</span>
+                            <span><%= new Date(file.createdAt).toLocaleDateString() %></span>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <div class="glass-card" style="text-align: center; padding: 4rem 2rem;">
+                <div style="margin-bottom: 1.5rem; opacity: 0.5;">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </div>
+                <h3>No files yet</h3>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">Start by uploading your first file to the cloud.</p>
+                <a href="/upload" class="btn btn-primary">Upload Now</a>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

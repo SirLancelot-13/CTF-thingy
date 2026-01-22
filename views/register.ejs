@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - CTF Thingy</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container" style="max-width: 450px; margin-top: 10vh;">
+        <div class="glass-card">
+            <h1 class="logo" style="margin-bottom: 2rem; display: block; text-align: center;">CTF Thingy</h1>
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">Create Account</h2>
+            
+            <% if (locals.Message) { %>
+                <div style="background: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 0.75rem; border-radius: 0.5rem; margin-bottom: 1rem; font-size: 0.875rem;">
+                    <%= Message %>
+                </div>
+            <% } %>
+
+            <form action="/register" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+            </form>
+            
+            <p style="margin-top: 1.5rem; text-align: center; color: var(--text-muted);">
+                Already have an account? <a href="/login" style="color: var(--primary); text-decoration: none;">Login</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

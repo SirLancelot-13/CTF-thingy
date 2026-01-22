@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model users {
+  id       Int     @id @default(autoincrement())
+  username String  @unique @db.VarChar(50)
+  password String  @db.VarChar(255)
+  files    files[]
+}
+
+model files {
+  id          Int      @id @default(autoincrement())
+  name        String
+  path        String
+  size        Int
+  title       String?
+  description String?
+  createdAt   DateTime @default(now())
+  userId      Int
+  user        users    @relation(fields: [userId], references: [id])
+}
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
+

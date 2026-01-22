@@ -1,0 +1,27 @@
+{
+  "name": "ctf-thingy",
+  "version": "1.0.0",
+  "description": "\"A place to share all your ctf challenges and pass on that knowledge to others.\"",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "SirLancelot013",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.3.0",
+    "@prisma/client": "^7.3.0",
+    "@quixo3/prisma-session-store": "^3.1.19",
+    "@supabase/supabase-js": "^2.91.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.2.3",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "multer": "^2.0.2",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pg": "^8.17.2",
+    "prisma": "^7.3.0"
+  }
+}
