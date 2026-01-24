@@ -110,7 +110,7 @@ nav {
   font-size: 0.875rem;
 }
 
-.form-group input, .form-group textarea {
+.form-group input, .form-group textarea, .form-group select {
   width: 100%;
   padding: 0.75rem;
   background: rgba(255, 255, 255, 0.05);
@@ -121,13 +121,40 @@ nav {
   transition: border-color 0.2s;
 }
 
-.form-group input:focus, .form-group textarea:focus {
+.form-group select option {
+  background: #1e293b;
+  color: white;
+}
+
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
   border-color: var(--primary);
+}
+
+.alert {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 2rem;
+  font-weight: 500;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.flag-form input {
+  transition: all 0.2s;
+}
+
+.flag-form input:focus {
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
 }
 
 .file-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
 }
@@ -135,7 +162,7 @@ nav {
 .file-item {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  height: 100%;
 }
 
 .file-item h3 {

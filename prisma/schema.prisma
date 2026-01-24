@@ -21,6 +21,8 @@ model files {
   size        Int
   title       String?
   description String?
+  flag        String?
+  category    String?
   createdAt   DateTime @default(now())
   userId      Int
   user        users    @relation(fields: [userId], references: [id])

@@ -11,6 +11,7 @@ router.get('/', isAuth, fileController.getDashboard);
 router.get('/upload', isAuth, (req, res) => res.render('upload'));
 router.post('/upload', isAuth, upload.single('file'), fileController.uploadFile);
 router.get('/download/:id', isAuth, fileController.downloadFile);
+router.post('/check-flag/:id', isAuth, fileController.checkFlag);
 
 
 module.exports = router;

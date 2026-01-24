@@ -11,8 +11,7 @@ exports.uploadFile = async (req, res) => {
         }
         const uniqueSuffix = Date.now() + '-' + Math.floor(Math.random() * 1E9);
         const fileName = req.file.originalname + uniqueSuffix;
-        const title = req.body.title;
-        const description = req.body.description;
+        const { title, description, flag, category } = req.body;
 
         const { data, error } = await supabase.storage.from('files').upload(fileName, req.file.buffer, { contentType: req.file.mimetype });
 
@@ -28,6 +27,8 @@ exports.uploadFile = async (req, res) => {
                 size: req.file.size,
                 title: title,
                 description: description,
+                flag: flag,
+                category: category,
             }
         })
         res.redirect('/');
@@ -73,5 +74,42 @@ exports.downloadFile = async (req, res) => {
     }
     catch (err) {
         console.log(err);
+    }
+}
+
+exports.checkFlag = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { flag } = req.body;
+
+        const file = await prisma.files.findUnique({
+            where: { id: parseInt(id) }
+        });
+
+        if (!file) {
+            return res.status(404).send("Challenge not found");
+        }
+
+        const files = await prisma.files.findMany({
+            where: { userId: req.user.id },
+            orderBy: { createdAt: 'desc' }
+        });
+
+        if (file.flag === flag) {
+            return res.render('index', {
+                files,
+                success: `Correct! The flag for "${file.title}" is correct.`,
+                error: null
+            });
+        } else {
+            return res.render('index', {
+                files,
+                error: `Incorrect flag for "${file.title}". Try again!`,
+                success: null
+            });
+        }
+    } catch (err) {
+        console.log(err);
+        res.status(500).send("Error checking flag");
     }
 }
